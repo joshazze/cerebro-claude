@@ -1,0 +1,29 @@
+{
+  "profiles": [
+    {
+      "id": "aula",
+      "name": "Criar nota do dia",
+      "folder": "Atual",
+      "fileName": "{{folder}} {{date}}",
+      "template": "---\ntipo: aula\ndisciplina: {{folder}}\ndata: {{date}}\ntags:\n  - aula\n  - {{folder}}\n  - desorganizada\n---\n\n\n",
+      "schedule": "",
+      "useContextFolder": true,
+      "openInNewTab": false,
+      "adoptNativeNewNote": true,
+      "addToInbox": true
+    },
+    {
+      "id": "quick-note",
+      "name": "Nota rápida",
+      "folder": "",
+      "fileName": "{{date}} {{time}}",
+      "template": "",
+      "schedule": "",
+      "useContextFolder": false,
+      "openInNewTab": false,
+      "adoptNativeNewNote": false,
+      "addToInbox": false
+    }
+  ],
+  "inboxFile": "Atual/_fila.md"
+}

@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "Cérebro: memória permanente para agentes de linha de comando"
+message: "Se este trabalho for útil, cite-o como abaixo."
+type: software
+authors:
+  - family-names: Distel
+    given-names: Joshua Azze
+    alias: joshazze
+repository-code: "https://github.com/joshazze/cerebro-claude"
+abstract: >-
+  Memória permanente para um assistente de IA de linha de comando: um vault de
+  arquivos markdown organizado como grafo navegável, um índice de sessão que
+  entrega caminhos em vez de conteúdo, e rotinas de manutenção em shell com
+  custo zero em tokens. Inclui documento técnico com as medições de topologia
+  do grafo, de orçamento de contexto e de complexidade das rotinas.
+keywords:
+  - claude-code
+  - obsidian
+  - agent-memory
+  - knowledge-graph
+  - context-budget
+  - second-brain
+license: MIT
+version: 1.0.0
+date-released: "2026-08-02"
+references:
+  - type: software
+    title: "Fernando Pessoa: um heterónimo para cada ferramenta"
+    authors:
+      - family-names: Distel
+        given-names: Joshua Azze
+        alias: joshazze
+    repository-code: "https://github.com/joshazze/fernando-pessoa-agents"
+    license: MIT

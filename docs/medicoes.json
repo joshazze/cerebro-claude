@@ -1,0 +1,20 @@
+{
+  "_nota": "Medições usadas nas figuras do documento técnico. A seção 'complexidade' e a 'latencia' são reproduzíveis com tools/bench.sh (MacBook Pro M5, APFS, bash 3.2, awk BWK). A série 'recall' vem do histórico de um vault em produção antes e depois da dieta de contexto.",
+  "tokens_por_kb": 256,
+  "recall": [
+    { "rotulo": "despejo de conteúdo (antes)", "bytes": 436285, "antes": true },
+    { "rotulo": "índice, dia cheio", "bytes": 13700 },
+    { "rotulo": "índice, dia calmo", "bytes": 4400 }
+  ],
+  "complexidade": [
+    { "rotulo": "laço com um grep por nota", "pontos": [[40, 0.146], [80, 0.335], [120, 0.584], [160, 0.898], [200, 1.277], [260, 1.964]] },
+    { "rotulo": "passada única em awk", "pontos": [[40, 0.017], [80, 0.018], [120, 0.018], [160, 0.019], [200, 0.021], [260, 0.022]] }
+  ],
+  "latencia": [
+    { "rotulo": "backlinks, primeira passada (183 notas)", "ms": 1617 },
+    { "rotulo": "recall completo (183 notas novas)", "ms": 827 },
+    { "rotulo": "backlinks, nada mudou (no-op)", "ms": 700 },
+    { "rotulo": "hubs", "ms": 480 },
+    { "rotulo": "lembrete por turno (UserPromptSubmit)", "ms": 17 }
+  ]
+}

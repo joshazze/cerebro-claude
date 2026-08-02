@@ -1,0 +1,181 @@
+/* Estilo do documento técnico. Híbrido: aparato acadêmico (capa, resumo,
+   sumário com página, seções numeradas, referências) com tipografia e figuras
+   de publicação técnica.
+
+   O CSS precisa ser EMBUTIDO no HTML (<style>), não linkado: o Chrome atual
+   bloqueia o XHR do paged.js para <link rel="stylesheet"> em file://, e o
+   resultado é um PDF de uma página. */
+
+@page {
+  size: A4;
+  margin: 25mm 22mm 22mm 25mm;
+  @top-right {
+    content: counter(page);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9pt;
+    color: #8a8983;
+    margin-bottom: 6mm;
+  }
+}
+@page pretextual {
+  @top-right { content: none; }
+}
+
+html { font-size: 11pt; }
+
+body {
+  font-family: Charter, Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+  color: #17171a;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* --- capa e pré-textuais ------------------------------------------------ */
+.capa, .resumo, .sumario { page: pretextual; }
+.capa { break-after: page; padding-top: 42mm; text-align: left; }
+.capa h1 { border-bottom: none; padding-bottom: 0; }
+.capa .selo {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9pt; letter-spacing: .14em; text-transform: uppercase;
+  color: #2a78d6; font-weight: 600;
+}
+.capa h1 {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 26pt; line-height: 1.18; font-weight: 700;
+  margin: 8mm 0 6mm; color: #0b0b0b; text-align: left; letter-spacing: -0.01em;
+}
+.capa .sub {
+  font-size: 12.5pt; color: #52514e; max-width: 132mm; line-height: 1.5;
+}
+.capa .meta {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.5pt; color: #8a8983; margin-top: 26mm; line-height: 1.7;
+}
+.capa .regua { height: 3px; width: 54mm; background: #eb6834; margin: 0 0 10mm; }
+
+.resumo { break-after: page; }
+.sumario { break-after: page; }
+
+/* --- títulos ------------------------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #0b0b0b; text-align: left; break-after: avoid; hyphens: none;
+}
+h1 {
+  font-size: 16pt; font-weight: 700; margin: 0 0 5mm;
+  padding-bottom: 2.5mm; border-bottom: 2px solid #0b0b0b;
+}
+/* Só as seções do corpo e as referências começam em página nova. A capa e os
+   pré-textuais ficam de fora: um break-before herdado na capa empurra o título
+   para a página seguinte e deixa a capa vazia. */
+.corpo h1, .referencias h1 { break-before: page; }
+h2 { font-size: 12.5pt; font-weight: 700; margin: 8mm 0 3mm; }
+h3 { font-size: 11pt; font-weight: 600; margin: 6mm 0 2mm; color: #2a2a2e; }
+
+p { margin: 0 0 3.2mm; orphans: 3; widows: 3; }
+h1 + p, h2 + p, h3 + p { margin-top: 0; }
+
+strong { font-weight: 700; color: #0b0b0b; }
+em { font-style: italic; }
+
+/* --- listas -------------------------------------------------------------- */
+ul, ol { margin: 0 0 3.5mm; padding-left: 6mm; }
+li { margin-bottom: 1.4mm; text-align: justify; }
+li > ul, li > ol { margin-top: 1.4mm; }
+
+/* --- código -------------------------------------------------------------- */
+code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 9pt; background: #f2f1ee; padding: 0.4mm 1mm;
+  border-radius: 2px; color: #1c1c1f;
+}
+pre {
+  background: #f7f6f3; border-left: 2.5px solid #2a78d6;
+  padding: 3mm 4mm; margin: 3.5mm 0 4.5mm; overflow-x: hidden;
+  break-inside: avoid; border-radius: 0 3px 3px 0;
+}
+pre code {
+  background: none; padding: 0; font-size: 8.6pt; line-height: 1.45;
+  white-space: pre-wrap; word-break: break-word;
+}
+
+/* --- tabelas ------------------------------------------------------------- */
+table {
+  width: 100%; border-collapse: collapse; margin: 3mm 0 2mm;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9pt; break-inside: avoid;
+}
+th {
+  text-align: left; font-weight: 600; color: #0b0b0b;
+  border-bottom: 1.5px solid #0b0b0b; padding: 1.8mm 2mm;
+}
+td { padding: 1.6mm 2mm; border-bottom: 0.5px solid #e6e5e1; color: #2a2a2e; }
+tr:last-child td { border-bottom: 1.5px solid #0b0b0b; }
+th:not(:first-child), td:not(:first-child) { text-align: right; }
+table.esq th, table.esq td { text-align: left; }
+
+/* Legenda de tabela: o parágrafo logo depois da tabela que começa por "Tabela" */
+p.legenda-tabela {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8.5pt; color: #52514e; text-align: left;
+  margin: 1.5mm 0 6mm; line-height: 1.4;
+}
+
+/* --- figuras ------------------------------------------------------------- */
+figure {
+  margin: 5mm 0 6mm; break-inside: avoid; text-align: center;
+}
+figure svg { width: 100%; height: auto; display: block; }
+figure img { max-width: 100%; height: auto; }
+figcaption {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8.5pt; color: #52514e; text-align: left;
+  margin-top: 2mm; line-height: 1.4;
+}
+figcaption::first-line { font-weight: 600; }
+
+/* --- fórmulas ------------------------------------------------------------ */
+.formula {
+  text-align: center; margin: 4mm 0 4.5mm; break-inside: avoid;
+  font-family: Charter, Georgia, serif; font-size: 11.5pt;
+}
+
+/* --- citação e separadores ---------------------------------------------- */
+blockquote {
+  margin: 3.5mm 0 3.5mm 8mm; padding-left: 4mm;
+  border-left: 2px solid #d9d8d3; color: #3a3a3d; font-size: 10.5pt;
+}
+hr { border: none; border-top: 0.5px solid #e6e5e1; margin: 7mm 0; }
+
+/* --- sumário ------------------------------------------------------------- */
+.sumario h1 { break-before: avoid; }
+ul.toc { list-style: none; padding: 0; margin: 4mm 0 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+ul.toc li { margin-bottom: 2.2mm; font-size: 10pt; }
+ul.toc li.n2 { padding-left: 7mm; font-size: 9pt; color: #52514e; margin-bottom: 1.4mm; }
+ul.toc a { text-decoration: none; color: #17171a; }
+ul.toc a::after {
+  content: target-counter(attr(href), page);
+  float: right; color: #8a8983; font-size: 9pt;
+}
+ul.toc li.n1 a { font-weight: 600; }
+
+/* --- referências --------------------------------------------------------- */
+.referencias p {
+  text-align: left; margin-bottom: 2.6mm; padding-left: 6mm;
+  text-indent: -6mm; font-size: 9.5pt; line-height: 1.4;
+}
+
+/* Cores fiéis na impressão. */
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* O paged.js marca o que ele parte com `text-align-last: justify`, para que a
+   última linha do fragmento continue esticada até a borda. A marca vaza para
+   títulos, legendas e células, que aparecem com as palavras espalhadas pela
+   linha inteira. Aqui ela é revertida onde não faz sentido. */
+h1, h2, h3, h4, figcaption, th, td, .legenda-tabela, .formula, .capa .sub, .capa .meta {
+  text-align-last: auto !important;
+}
+p, li { text-align-last: left; }
+th:first-child, td:first-child { text-align: left; }

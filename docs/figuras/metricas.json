@@ -1,0 +1,67 @@
+{
+  "notas": 183,
+  "arestas_dirigidas": 663,
+  "arestas_nao_dirigidas": 506,
+  "grau_medio": 5.53,
+  "componentes": 3,
+  "componente_gigante": 181,
+  "isolados": 2,
+  "caminho_medio": 2.701,
+  "excentricidade_max": 6,
+  "agrupamento": 0.585,
+  "caminho_medio_aleatorio": 3.046,
+  "agrupamento_aleatorio": 0.0302,
+  "sigma_mundo_pequeno": 21.9,
+  "grau_entrada_max": 54,
+  "hubs_5_ou_mais": 31,
+  "cobertura_por_saltos": {
+    "1": 94,
+    "2": 177,
+    "3": 180,
+    "4": 180
+  },
+  "alvos_fantasma": 12,
+  "top_hubs": [
+    [
+      "MASTER",
+      54
+    ],
+    [
+      "hub-1",
+      41
+    ],
+    [
+      "hub-2",
+      31
+    ],
+    [
+      "hub-3",
+      31
+    ],
+    [
+      "hub-4",
+      17
+    ],
+    [
+      "hub-5",
+      17
+    ],
+    [
+      "hub-6",
+      13
+    ],
+    [
+      "hub-7",
+      12
+    ],
+    [
+      "hub-8",
+      12
+    ],
+    [
+      "nota-156",
+      12
+    ]
+  ],
+  "anonimizado": true
+}

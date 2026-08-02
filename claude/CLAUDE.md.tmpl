@@ -1,0 +1,65 @@
+<!-- cerebro:inicio -->
+# Cérebro (memória permanente)
+
+Vault: `{{VAULT}}`. Dono: {{OWNER}}.
+
+Este bloco é carregado em toda sessão, então ele é curto de propósito: só ativação e contrato.
+O detalhe mora no vault e é lido sob demanda.
+
+## Como usar o cérebro
+
+- Ler `MASTER.md` para navegar. Ele é o índice, e chega injetado no início da sessão pelo recall.
+- Se o assunto da conversa tocar um projeto ou tópico do MASTER, **ler o arquivo correspondente
+  antes de responder**. O recall entrega caminhos, não conteúdo.
+- Depois de qualquer `/clear`, o recall reaparece: reler o MASTER e só o que o assunto pedir.
+- **Teto de 2 arquivos do vault por turno**, salvo varredura pedida pelo dono. Reabrir o que já
+  está no contexto cobra o mesmo token duas vezes. Cada nota tem uma seção `## Vizinhos` mantida
+  em shell, com 5 a 15 rotas: dá para navegar sem abrir mais nada.
+
+## Captura contínua (não esperar o /save)
+
+Sempre que um destes disparar na conversa, gravar no vault **na mesma resposta**, mesmo que seja
+uma linha:
+
+1. Decisão durável ("daqui pra frente é assim").
+2. Prazo ou entrega nova (data e o quê).
+3. Gotcha resolvido (algo falhou de jeito não óbvio, e como se resolveu) → `ferramentas/<tool>.md`.
+4. Preferência ou regra nova sobre como trabalhar → `regras.md`.
+5. Ferramenta nova, ou uso novo de ferramenta conhecida → `ferramentas/`.
+6. Projeto novo, ou virada relevante em projeto existente → `projetos/`.
+7. Fato do perfil (curso, função, contexto pessoal que muda decisão) → `perfil.md`.
+8. Agente, comando ou automação nova → registrar onde o MASTER aponta.
+
+## Onde gravar
+
+- Projeto ativo mora em `projetos/<nome>/` com hub `<nome>.md` (estado atual, o que vale hoje) e
+  changelog `<nome>-historico.md` (o que mudou e por quê). Sessão durável entra no histórico como
+  `### Sessão AAAA-MM-DD — <título curto sem acento>`, nunca no hub.
+- Ferramenta ou técnica cross-projeto: `ferramentas/<nome>.md`.
+- Nada de arquivo solto na raiz fora das sementes (`MASTER`, `perfil`, `regras`, `stack`, `hubs`).
+
+## Higiene do grafo
+
+- Toda nota nova precisa de **pelo menos uma citação** vindo de outra nota, senão nasce invisível.
+  O hub do projeto cita o arquivo na primeira menção.
+- `[[wikilink]]` que não resolve vira nó fantasma no grafo. Se o alvo não existe como nota, usar
+  `código inline`, não wikilink.
+- Wikilink com caminho completo (`[[projetos/x/x|x]]`) sobrevive a renomeação.
+- **Atualizar, não acumular.** Fato que mudou é reescrito, não empilhado. O histórico do projeto
+  é o lugar do que aconteceu; o hub é o lugar do que é.
+- Escrever só o que não é derivável do código ou do git.
+
+## O que roda sozinho
+
+- `SessionStart` fecha o gasto da sessão anterior, atualiza backlinks e hubs em segundo plano, e
+  injeta o recall. Tudo em shell, zero token.
+- `## Vizinhos` de cada nota é autogerado. Não editar essa linha à mão; linhas manuais na mesma
+  seção são preservadas.
+- `hubs.md` é autogerado por contagem de citações. Não editar.
+
+## Comandos
+
+- `/save` consolida a conversa no vault e prepara o `/clear`.
+- `/link` costura wikilinks entre notas que se citam em texto.
+- `/consolidar` funde duplicatas e arquiva o que morreu, sem apagar nada.
+<!-- cerebro:fim -->

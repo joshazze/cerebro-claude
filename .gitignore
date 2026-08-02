@@ -1,0 +1,15 @@
+# configuração local, nunca versionada
+*.env
+!cerebro.env.example
+
+# lista de termos proibidos do scrub: versionar seria o próprio vazamento
+tools/scrub.deny
+
+# subprodutos do build do documento
+docs/build/index.html
+docs/build/tmp/
+docs/medicoes-bench.json
+
+# lixo do sistema
+.DS_Store
+*.bak-*

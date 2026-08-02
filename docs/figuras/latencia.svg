@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="800" height="330" fill="#fcfcfb"/>
+<text x="30.00" y="40.00" font-size="12.0" fill="#0b0b0b" text-anchor="start" font-weight="600">custo em tempo de parede dos ganchos, por disparo</text>
+<rect x="262.00" y="70.00" width="398.00" height="26.00" rx="4.0" fill="#2a78d6" fill-opacity="1.00"/>
+<text x="250.00" y="88.00" font-size="11.0" fill="#52514e" text-anchor="end" font-weight="400">backlinks, primeira passada (183 notas)</text>
+<text x="670.00" y="88.00" font-size="11.0" fill="#0b0b0b" text-anchor="start" font-weight="600">1617 ms</text>
+<rect x="262.00" y="112.00" width="203.55" height="26.00" rx="4.0" fill="#2a78d6" fill-opacity="1.00"/>
+<text x="250.00" y="130.00" font-size="11.0" fill="#52514e" text-anchor="end" font-weight="400">recall completo (183 notas novas)</text>
+<text x="475.55" y="130.00" font-size="11.0" fill="#0b0b0b" text-anchor="start" font-weight="600">827 ms</text>
+<rect x="262.00" y="154.00" width="172.29" height="26.00" rx="4.0" fill="#2a78d6" fill-opacity="1.00"/>
+<text x="250.00" y="172.00" font-size="11.0" fill="#52514e" text-anchor="end" font-weight="400">backlinks, nada mudou (no-op)</text>
+<text x="444.29" y="172.00" font-size="11.0" fill="#0b0b0b" text-anchor="start" font-weight="600">700 ms</text>
+<rect x="262.00" y="196.00" width="118.14" height="26.00" rx="4.0" fill="#2a78d6" fill-opacity="1.00"/>
+<text x="250.00" y="214.00" font-size="11.0" fill="#52514e" text-anchor="end" font-weight="400">hubs</text>
+<text x="390.14" y="214.00" font-size="11.0" fill="#0b0b0b" text-anchor="start" font-weight="600">480 ms</text>
+<rect x="262.00" y="238.00" width="4.18" height="26.00" rx="4.0" fill="#2a78d6" fill-opacity="1.00"/>
+<text x="250.00" y="256.00" font-size="11.0" fill="#52514e" text-anchor="end" font-weight="400">lembrete por turno (UserPromptSubmit)</text>
+<text x="276.18" y="256.00" font-size="11.0" fill="#0b0b0b" text-anchor="start" font-weight="600">17 ms</text>
+<line x1="262.00" y1="60.00" x2="262.00" y2="264.00" stroke="#e6e5e1" stroke-width="1.50" stroke-opacity="1.00" stroke-linecap="round"/>
+<text x="30.00" y="310.00" font-size="11.0" fill="#8a8983" text-anchor="start" font-weight="400">os três primeiros rodam uma vez por sessão, em segundo plano. O último roda a cada prompt.</text>
+</svg>
