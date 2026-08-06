@@ -83,6 +83,10 @@ antes de qualquer escrita, e nunca sobrescreve arquivo que já exista no vault.
 | **B. Heterónimos** | quem ele é em cada tarefa (personas com gatilho, reforço e guarda) | [`heteronimos/`](heteronimos/) e [fernando-pessoa-agents](https://github.com/joshazze/fernando-pessoa-agents) |
 | **C. Aulas** | capturar aula sem atrito e organizar depois, sem perder palavra | [`aulas/`](aulas/) |
 
+Para instalar os três de uma vez, mais a camada do editor (Obsidian com captura em um clique e o
+Claude Code rodando dentro do vault): **[setup-claude](https://github.com/joshazze/setup-claude)**,
+com o roteiro executado pelo próprio agente.
+
 ## O que roda sozinho
 
 | Rotina | Quando | Custo em token |
