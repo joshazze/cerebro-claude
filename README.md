@@ -99,6 +99,18 @@ com o roteiro executado pelo próprio agente.
 E três comandos que você chama: `/save` (consolidar antes do `/clear`), `/link` (costurar o grafo),
 `/consolidar` (faxina que funde e arquiva, nunca apaga).
 
+## Ferramentas de integridade
+
+O pacote estrutural novo fica em Python puro, sem dependências externas:
+
+```bash
+python3 scripts/maintain_graph.py maintain "$CEREBRO_VAULT" --lock ~/.claude/vault-lock.sh
+python3 tools/doctor_personal.py --vault "$CEREBRO_VAULT" --recall ~/.claude/cerebro/cerebro-recall.sh
+python3 tools/workflow_candidates.py ~/.claude/projects --days 14
+```
+
+`graph_core.py` é a fonte única para links, backlinks, hubs e diagnóstico. Ele resolve caminhos completos, aliases normais e escapados, fragmentos e basenames repetidos sem unir notas diferentes. O doctor separa mudanças derivadas de conteúdo humano e avisa quando falta checkpoint. O auditor de rotinas lê os JSONL locais e aponta comandos repetidos que podem virar ferramentas, sem enviar os logs a um modelo.
+
 ## Medir o seu próprio vault
 
 ```bash

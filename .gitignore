@@ -12,4 +12,6 @@ docs/medicoes-bench.json
 
 # lixo do sistema
 .DS_Store
+__pycache__/
+*.pyc
 *.bak-*
