@@ -133,7 +133,8 @@ ok "configuração em $ENV_FILE"
 
 # --- Passo 2: scripts -----------------------------------------------------
 cp "$ROOT"/scripts/*.sh "$CEREBRO_DIR/"
-chmod +x "$CEREBRO_DIR"/*.sh
+cp "$ROOT"/scripts/*.py "$CEREBRO_DIR/"
+chmod +x "$CEREBRO_DIR"/*.sh "$CEREBRO_DIR"/*.py
 ok "scripts em $CEREBRO_DIR"
 
 # --- Passo 3: comandos ----------------------------------------------------

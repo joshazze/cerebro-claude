@@ -104,12 +104,38 @@ E três comandos que você chama: `/save` (consolidar antes do `/clear`), `/link
 O pacote estrutural novo fica em Python puro, sem dependências externas:
 
 ```bash
-python3 scripts/maintain_graph.py maintain "$CEREBRO_VAULT" --lock ~/.claude/vault-lock.sh
+python3 scripts/maintain_graph.py maintain "$CEREBRO_VAULT"
 python3 tools/doctor_personal.py --vault "$CEREBRO_VAULT" --recall ~/.claude/cerebro/cerebro-recall.sh
 python3 tools/workflow_candidates.py ~/.claude/projects --days 14
 ```
 
 `graph_core.py` é a fonte única para links, backlinks, hubs e diagnóstico. Ele resolve caminhos completos, aliases normais e escapados, fragmentos e basenames repetidos sem unir notas diferentes. O doctor separa mudanças derivadas de conteúdo humano e avisa quando falta checkpoint. O auditor de rotinas lê os JSONL locais e aponta comandos repetidos que podem virar ferramentas, sem enviar os logs a um modelo.
+
+## Escrita concorrente e reparo
+
+Três utilitários que existem porque cada um deles já custou um arquivo:
+
+```bash
+~/.claude/cerebro/vault-lock.sh run "vault:notas.md" --wait 180 -- comando args
+~/.claude/cerebro/licoes.sh add lock-furado --area infra --quebrou "..." --regra "..."
+~/.claude/cerebro/obsidian-vaults-abertos.sh Cerebro   # 0 carregado, 1 fechado, 2 indeterminado
+python3 tools/unwrap-md.py nota.md                     # simula; --apply aplica
+```
+
+`vault-lock.sh` é um mutex nomeado por arquivo do vault: duas sessões salvando ao mesmo tempo não
+clobberam a mesma nota. O dono do lock é a sessão, não o processo, então ele é reentrante e o lock
+de sessão morta é roubado por rename atômico, nunca por dois ao mesmo tempo.
+
+`licoes.sh` mantém um ledger de erro pago em `licoes.md`, com três degraus: anotado, lembrado (entra
+no recall do SessionStart) e impedido (virou hook ou validador e sai do recall). A escada existe pra
+que só erro reincidente custe contexto. O `autoteste` prova que o merge não perde escrita paralela.
+
+`obsidian-vaults-abertos.sh` responde quais cofres estão carregados numa janela agora. O CLI do
+Obsidian não escreve headless: chamado com o cofre fechado, ele abre o seletor de cofres. Cofre
+carregado recebe CLI, cofre fechado recebe escrita direta no disco.
+
+`unwrap-md.py` desfaz hard wrap de parágrafo, que o Obsidian renderiza como quebra de linha. Ele
+roda em simulação por padrão e preserva frontmatter, código, tabelas, listas e callouts.
 
 ## Medir o seu próprio vault
 

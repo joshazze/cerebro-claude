@@ -113,7 +113,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     run = sub.add_parser("maintain")
     run.add_argument("vault")
-    run.add_argument("--lock", default=str(Path.home() / ".claude/vault-lock.sh"))
+    run.add_argument("--lock", default=str(Path(__file__).resolve().parent / "vault-lock.sh"))
     run.add_argument("--min-hub", type=int, default=5)
     one = sub.add_parser("_apply-one")
     one.add_argument("vault"); one.add_argument("rel"); one.add_argument("line")
